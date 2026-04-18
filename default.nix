@@ -8,7 +8,7 @@
 with builtins;
 
 let
-  kernelVersion = "6.18.16";
+  kernelVersion = "6.18.20";
   kernelBranch = concatStringsSep "." (match "([[:xdigit:]]+)\.([[:xdigit:]]+).*?" kernelVersion);
 in
 
@@ -16,11 +16,10 @@ linuxManualConfig {
   src = fetchFromGitHub {
     owner = "unifreq";
     repo = "linux-6.18.y";
-    rev = "v6.18.16";
+    rev = "v${kernelVersion}";
     fetchSubmodules = false;
-    sha256 = "sha256-e2Zh7pGhlPEpmd/UFXT67tN6WjHzbZMIEoFXdK8zGYA=";
+    sha256 = "sha256-51BjtXXpLfqTTSa+r/+oC90sobROi6PJfCKYyWHMfAI=";
   };
-
   extraMeta.branch = kernelBranch;
   version = "${kernelVersion}-flippy";
   modDirVersion = kernelVersion;
